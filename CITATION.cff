@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Milestones, please cite it as below."
+title: "Milestones: The Great Atlas of Mathematical Problems, their Difficulty and Complexity"
+type: dataset
+authors:
+  - family-names: "SURNAME"
+    given-names: "Mile"
+    affiliation: "Faculty of Informatics and Digital Technologies, University of Rijeka"
+version: 0.1.0
+date-released: 2026-12-01
+license: CC-BY-4.0
+repository-code: "https://github.com/USERNAME/milestones-atlas"
+keywords:
+  - mathematics
+  - AI for mathematics
+  - problem difficulty
+  - Busy Beaver
+  - Kolmogorov complexity
+  - Lean
