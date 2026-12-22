@@ -9,7 +9,7 @@ Initial development. The first public release will be `0.1.0`.
 - 30 problems: AI-resolved, human-solved and open, described with the same dimensions.
 - Schema of about 50 columns with sources per group; see `DATA_DICTIONARY.md`.
 - Methodology, inclusion criteria and provenance rules in `METHODOLOGY.md`.
-- README table generated from the first 20 rows of `data/dataset.csv` by `scripts/build_readme.py`.
+- README table generated from the first 5 rows of `data/dataset.csv` by `scripts/build_readme.py`.
 - Area (`area_msc`, `area_name`) for 300 imported problems, taken from the `AMS` attribute in Formal Conjectures @ 4f79480.
 - Web page `site/index.html` (map, panels, table) with the dataset embedded by `scripts/build_site.py`; map defaults to statement size against proof size.
 - First measurements: surface statement tokens and Kolmogorov upper bound for 16 problems with Lean statements in Formal Conjectures (`scripts/measure_statements.py`).

@@ -1,14 +1,14 @@
 """Regenerate the featured-problems table in README.md from data/dataset.csv.
 
 Usage: python scripts/build_readme.py
-The first 20 rows of the CSV are shown, in file order.
+The first 5 rows of the CSV are shown, in file order.
 """
 import csv
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_FEATURED = 20
+MAX_FEATURED = 5
 START, END = "<!-- FEATURED:START -->", "<!-- FEATURED:END -->"
 LEVELS = {"Sigma1": "Σ₁", "Pi1": "Π₁", "Sigma2": "Σ₂", "Pi2": "Π₂"}
 
