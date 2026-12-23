@@ -1,9 +1,10 @@
 """Embed data/dataset.csv into site/index.html.
 
 Usage: python scripts/build_site.py
-The page first tries to fetch dataset.csv next to itself and falls back to
-the embedded copy, so it also works when opened from disk. Run this after
-every change to the dataset.
+site/index.html is self-contained: styles, page code and the dataset sit in
+one file, so it works when opened from disk or served from anywhere. This
+script replaces the single `const EMBEDDED_CSV = ...;` line with the current
+CSV. Run it after every change to the dataset.
 """
 import json
 import re
