@@ -15,3 +15,9 @@ Initial development. The first public release will be `0.1.0`.
 - First measurements: surface statement tokens and Kolmogorov upper bound for 16 problems with Lean statements in Formal Conjectures (`scripts/measure_statements.py`).
 - Logical level filled for all 30 problems.
 - Removed the reserved column `irt_difficulty`: published per-problem, per-model results are too sparse to estimate it; `benchmark` and `empirical_source` remain.
+- Results of the OpenAI math release (openai/math @ 25d68c0) matched to 52 rows, with sources from Formal Conjectures @ c92e9b90 and ai-math-catalogue:
+  - credit corrected on 34 rows already counted as solved (for example `erdos-3`, previously credited to Bloom and Sisask);
+  - 2 rows marked solved after Formal Conjectures changed their category (`erdos-416`, `fc-greensopenproblems-77`);
+  - 15 new claims, 7 under review and 8 claimed (among them abc, credited to Claude and L. Alpöge as the first announcement, Schanuel, Beal and the Erdős sunflower problem);
+  - `birch-swinnerton-dyer` moved to under review for the rank part.
+  - The notes of `riemann-hypothesis` record OpenAI's independent claim.

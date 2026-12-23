@@ -26,7 +26,7 @@ The two can be far apart: the Riemann hypothesis fits in a 744-state Turing mach
 | 1 | [Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis) | Number theory (11M26) | 2026-11 | 167 | Π₁ | Claude (internal) + L. Alpöge | Lean | under review | human+AI |
 | 2 | [Navier–Stokes existence and smoothness](https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness) | Partial differential equations (35Q30) | 2026-09 | 26 | unknown | OpenAI internal model | Lean (released by OpenAI) | under review | AI |
 | 3 | [Yang–Mills existence and mass gap](https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap) | Mathematical physics / quantum field theory (81T13) | 2026-10 (partial) | 26 | unknown | OpenAI internal model | Lean + expert committee (chair D. Gross) | under review | AI |
-| 4 | [Birch and Swinnerton-Dyer conjecture](https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture) | Number theory / arithmetic geometry (11G40) | 2026-10 (partial) | – | unknown | OpenAI internal model | not independently verified | claimed | AI |
+| 4 | [Birch and Swinnerton-Dyer conjecture](https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture) | Number theory / arithmetic geometry (11G40) | 2026-12 | – | unknown | OpenAI internal model | Lean | under review | AI |
 | 5 | [P versus NP](https://en.wikipedia.org/wiki/P_versus_NP_problem) | Theoretical computer science (68Q15) | – | 55 | Π₂ | – | – | open | – |
 <!-- FEATURED:END -->
 
