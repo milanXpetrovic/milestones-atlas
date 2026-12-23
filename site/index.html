@@ -15,19 +15,22 @@
   --ai:#257de0;--hai:#00b894;--hum:#f47230;--unk:#9aa3ab;--open:#191919;
   --q1:#cce3fd;--q2:#9dc8f7;--q3:#6aabf1;--q4:#338ced;--q5:#2370cd;--q6:#1757ac;--q7:#0e3d7e;
   --t1:#191919;--t2:#191919;--t3:#191919;--t4:#fff;--t5:#fff;--t6:#fff;--t7:#fff;
+  --d0:#efefef;--dp1:#cce3fd;--dp2:#84b9f3;--dp3:#338ced;--dp4:#1b64be;--dp5:#0e3d7e;--dn1:#fed5d1;--dn2:#f19a93;--dn3:#e25552;--dn4:#b23132;--dn5:#75181a;
   --serif:"Spectral",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;
   --bg:#111315;--plane:#191919;--ink:#efefef;--soft:#a2a9b0;--rule:#2c3034;--axis:#474b50;
   --band:#0b1a28;--band-ink:#f2f5f7;--band-soft:#9fb2c2;--accent:#f06d9f;
   --ai:#338ced;--hai:#00a888;--hum:#e76624;--unk:#7d858c;--open:#efefef;
   --q1:#0e3d7e;--q2:#0f4a96;--q3:#1757ac;--q4:#1b64be;--q5:#2370cd;--q6:#519ced;--q7:#9dc8f7;
-  --t1:#fff;--t2:#fff;--t3:#fff;--t4:#fff;--t5:#fff;--t6:#0b0b0b;--t7:#0b0b0b}}
+  --t1:#fff;--t2:#fff;--t3:#fff;--t4:#fff;--t5:#fff;--t6:#0b0b0b;--t7:#0b0b0b;
+  --d0:#383838;--dp1:#0f4a96;--dp2:#1b64be;--dp3:#338ced;--dp4:#6aabf1;--dp5:#9dc8f7;--dn1:#8b1e21;--dn2:#b23132;--dn3:#e25552;--dn4:#ec857e;--dn5:#f6afa8;}}
 :root[data-theme=dark]{color-scheme:dark;
   --bg:#111315;--plane:#191919;--ink:#efefef;--soft:#a2a9b0;--rule:#2c3034;--axis:#474b50;
   --band:#0b1a28;--band-ink:#f2f5f7;--band-soft:#9fb2c2;--accent:#f06d9f;
   --ai:#338ced;--hai:#00a888;--hum:#e76624;--unk:#7d858c;--open:#efefef;
   --q1:#0e3d7e;--q2:#0f4a96;--q3:#1757ac;--q4:#1b64be;--q5:#2370cd;--q6:#519ced;--q7:#9dc8f7;
-  --t1:#fff;--t2:#fff;--t3:#fff;--t4:#fff;--t5:#fff;--t6:#0b0b0b;--t7:#0b0b0b}
+  --t1:#fff;--t2:#fff;--t3:#fff;--t4:#fff;--t5:#fff;--t6:#0b0b0b;--t7:#0b0b0b;
+  --d0:#383838;--dp1:#0f4a96;--dp2:#1b64be;--dp3:#338ced;--dp4:#6aabf1;--dp5:#9dc8f7;--dn1:#8b1e21;--dn2:#b23132;--dn3:#e25552;--dn4:#ec857e;--dn5:#f6afa8;}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
@@ -140,10 +143,17 @@ details.twin table{margin-top:8px}
 @media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 44px}.bar .nm{grid-column:1/-1}}
 
 /* heatmap */
-.heat{border-collapse:separate;border-spacing:2px;font-size:13px;width:100%;min-width:640px}
+.heat{border-collapse:separate;border-spacing:2px;font-size:13px;width:100%;min-width:720px;table-layout:fixed}
+.heat thead th:first-child{width:170px}
+.heat thead th:not(:first-child){text-align:center;padding-inline:2px}
+.heat tbody th{vertical-align:middle}
 .heat th{font-weight:500;color:var(--soft);text-align:left;padding:4px 6px;vertical-align:bottom}
 .heat td{text-align:center;padding:8px 4px;border-radius:3px;font-variant-numeric:tabular-nums}
 .heat td.na{color:var(--soft);background:transparent}
+.corr-scale{display:inline-flex;align-items:center;gap:2px}
+.corr-scale .sw{border-radius:2px}
+#s-corr{width:auto;max-width:none}
+#s-corr rect.c{cursor:pointer}
 
 /* tiles */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px}
@@ -177,8 +187,8 @@ table.t tbody tr:hover,table.t tbody tr.sel{background:var(--plane)}
 @media(max-width:700px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
 
 /* drawer */
-#drawer{position:fixed;z-index:40;top:0;right:0;height:100%;width:min(460px,100vw);background:var(--bg);border-left:1px solid var(--rule);box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(102%);transition:transform .22s ease;display:flex;flex-direction:column}
-#drawer.open{transform:none}
+#drawer{position:fixed;z-index:40;top:0;right:0;height:100%;width:min(460px,100vw);background:var(--bg);border-left:1px solid var(--rule);box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(102%);transition:transform .22s ease,visibility 0s .22s;visibility:hidden;display:flex;flex-direction:column}
+#drawer.open{transform:none;visibility:visible;transition:transform .22s ease}
 #drawer header{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px 10px 20px;border-bottom:1px solid var(--rule)}
 #drawer header .grp{display:flex;gap:6px}
 .ib{min-width:44px;min-height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);cursor:pointer;font-size:15px;padding:0 10px}
@@ -296,16 +306,18 @@ footer a{color:var(--band-ink)}
 <section id="coverage" class="band" aria-labelledby="cvh"><div class="wrap">
   <div class="shead"><h2 id="cvh">Benchmarks and what is still missing</h2>
   <p class="lead">An empty cell in the atlas means "not yet recorded", never zero. The grid shows how much of each field is filled, counting only the problems the field applies to.</p></div>
-  <div class="grid2">
-    <div class="chart"><h3>Completeness by collection</h3><p class="small">Share of applicable problems with a value. Darker is more complete.</p><div class="scroll" id="heat"></div></div>
-    <div class="chart"><h3>FrontierMath: Erdős</h3><p class="small" id="fm-note"></p><div class="tiles" id="tiles"></div></div>
-  </div>
+  <div class="chart"><h3>Completeness by collection</h3><p class="small">Share of applicable problems with a value. Darker is more complete.</p><div class="scroll" id="heat"></div></div>
+  <div class="chart" style="margin-top:48px"><h3>FrontierMath: Erdős</h3><p class="small" id="fm-note"></p><div class="tiles" id="tiles"></div></div>
 </div></section>
 
 <section id="explore" class="band alt" aria-labelledby="exh"><div class="wrap">
   <div class="shead"><h2 id="exh">Explore the measures</h2>
-  <p class="lead">Place problems by any two measures. Statement measures cover almost every problem; proof measures only those with a measured Lean proof.</p></div>
-  <div class="chart" id="c-map">
+  <p class="lead">See which measures move together, then place problems by any two of them. Statement measures cover almost every problem; proof measures only those with a measured Lean proof.</p></div>
+  <div class="chart" id="c-corr"><h3>How the measures move together</h3><p class="small">Spearman rank correlation for every pair of measures, over the problems in the current selection that have both values. Blue: both rise together; red: one rises as the other falls. Pairs with fewer than 10 such problems are left empty. Select a cell to plot that pair below.</p>
+    <div class="legend" id="corr-legend" style="margin-bottom:12px"></div>
+    <div class="scroll"><svg id="s-corr" role="img" aria-label="Correlation heatmap of the measures"></svg></div>
+  </div>
+  <div class="chart" id="c-map" style="margin-top:48px">
     <div class="ctrl">
       <label>Horizontal <select id="mx"></select></label>
       <label>Vertical <select id="my"></select></label>
@@ -439,6 +451,17 @@ const M = {
   years_open: "Years open",
   bb_states: "Busy Beaver states"
 };
+
+const MS = {
+  statement_closure_constants: "Closure constants", statement_closure_expr_nodes: "Closure nodes",
+  statement_closure_kolmogorov_bytes: "Closure bytes", statement_def_depth: "Definition depth",
+  statement_tokens: "Statement tokens", statement_kolmogorov_bytes: "Statement bytes",
+  proof_lines: "Proof lines", proof_tokens: "Proof tokens", proof_kolmogorov_bytes: "Proof bytes",
+  proof_lemmas: "Proof lemmas", proof_new_defs: "New definitions", proof_mathlib_constants: "Library constants",
+  dependency_depth: "Dependency depth", proof_check_heartbeats: "Heartbeats", proof_term_tree_nodes: "Term tree nodes",
+  proof_term_dag_nodes: "Term DAG nodes", year_posed: "Year posed", years_open: "Years open", bb_states: "BB states"
+};
+const mgroup = k => k.startsWith("statement_") ? 0 : k.startsWith("proof_") || k === "dependency_depth" ? 1 : 2;
 
 const GLOSS = [
   ["Resolution", "Resolved by AI: credited to an AI system, with people only prompting or checking. People with AI: both credited with mathematical contributions. Solved by people: no AI involved."],
@@ -661,7 +684,8 @@ function init() {
   const mx = $("mx"), my = $("my");
   Object.entries(M).forEach(([k, l]) => { mx.add(new Option(l, k)); my.add(new Option(l, k)); });
   mx.value = "statement_closure_constants"; my.value = "proof_lines";
-  [mx, my, $("mlx"), $("mly")].forEach(el => el.onchange = drawMap);
+  [mx, my, $("mlx"), $("mly")].forEach(el => el.onchange = () => { safe(drawMap); safe(drawCorr); });
+  $("corr-legend").innerHTML = corrLegend();
   leads();
   buildTableChrome();
   bindDrawer();
@@ -670,7 +694,7 @@ function init() {
   $("foot").textContent = `${full(DATA.length)} problems, last checked ${dc || "unknown"}`;
   // one observer per chart, redraw on width change only
   const widths = new Map();
-  const charts = {"c-month": drawMonth, "c-hist": drawHist, "c-cost": drawCost, "c-years": drawYears, "c-map": drawMap};
+  const charts = {"c-month": drawMonth, "c-hist": drawHist, "c-cost": drawCost, "c-years": drawYears, "c-corr": drawCorr, "c-map": drawMap};
   if (window.ResizeObserver) {
     const ro = new ResizeObserver(entries => entries.forEach(en => {
       const w = Math.round(en.contentRect.width);
@@ -803,7 +827,7 @@ function update() {
   $("fsum").innerHTML = active ? `<span>${full(VIEW.length)} of ${full(DATA.length)} shown</span><button type="button" id="fsum-clear">Clear</button>` : "";
   if (active) $("fsum-clear").onclick = clearFilters;
   $("tap").querySelectorAll(".cell").forEach(c => c.classList.toggle("dim", !INV.has(c.dataset.id)));
-  [drawMonth, drawDev, drawHist, drawLevels, drawAreas, drawCost, drawYears, drawHeat, drawTiles, drawMap, drawTable].forEach(safe);
+  [drawMonth, drawDev, drawHist, drawLevels, drawAreas, drawCost, drawYears, drawHeat, drawTiles, drawCorr, drawMap, drawTable].forEach(safe);
 }
 /* one failing view must not blank the others; show the error so it can be reported */
 function safe(f) { try { f(); } catch (e) { report(e, f.name); } }
@@ -932,6 +956,77 @@ function drawTiles() {
   const open = fm.filter(p => res(p) === "open").length, ai = fm.filter(withAI).length;
   $("fm-note").textContent = fm.length ? `${fm.length} Erdős problems chosen for Epoch AI's FrontierMath: Erdős benchmark. In the atlas ${open} are open and ${fm.length - open} solved, ${ai ? `${ai} of them with AI` : "none of them with AI recorded"}. Problems outside the current selection are faded.` : "No benchmark problems recorded.";
   $("tiles").innerHTML = fm.map(p => { const k = res(p); return `<button type="button" class="tile${k === "open" ? " o" : ""}${p.id === selected ? " sel" : ""}" data-id="${esc(p.id)}" style="${k === "open" ? "" : "background:" + RESM[k].c + ";"}${INV.has(p.id) ? "" : "opacity:.2"}" aria-label="${esc(p.name)}, ${esc(RESM[k].label)}">${esc(p.erdosproblems_id || "?")}</button>`; }).join("");
+}
+/* correlation heatmap: Spearman rank correlation, pairwise complete, lower triangle */
+const CORR_MIN = 10;
+function ranks(a) {
+  const idx = a.map((_, i) => i).sort((x, y) => a[x] - a[y]), r = new Array(a.length);
+  for (let i = 0; i < idx.length; ) {
+    let j = i; while (j + 1 < idx.length && a[idx[j + 1]] === a[idx[i]]) j++;
+    for (let k = i; k <= j; k++) r[idx[k]] = (i + j) / 2 + 1;
+    i = j + 1;
+  }
+  return r;
+}
+function spearman(xs, ys) {
+  const rx = ranks(xs), ry = ranks(ys), n = xs.length, mx = (n + 1) / 2;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) { const a = rx[i] - mx, b = ry[i] - mx; sxy += a * b; sxx += a * a; syy += b * b; }
+  return sxx && syy ? sxy / Math.sqrt(sxx * syy) : null;
+}
+const corrStep = r => { const a = Math.abs(r); return a < 0.1 ? 0 : a < 0.3 ? 1 : a < 0.5 ? 2 : a < 0.7 ? 3 : a < 0.9 ? 4 : 5; };
+const corrFill = r => { const s = corrStep(r); return s ? `var(--d${r > 0 ? "p" : "n"}${s})` : "var(--d0)"; };
+const signed = r => (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(2);
+function corrLegend() {
+  const sws = [5, 4, 3, 2, 1].map(s => `<i class="sw" style="background:var(--dn${s})"></i>`).join("") + `<i class="sw" style="background:var(--d0)"></i>` + [1, 2, 3, 4, 5].map(s => `<i class="sw" style="background:var(--dp${s})"></i>`).join("");
+  return `<span class="corr-scale" aria-hidden="true">−1&nbsp;${sws}&nbsp;+1</span><span>Steps of 0.2; grey is between −0.1 and +0.1</span><span><i class="sw o"></i>Fewer than ${CORR_MIN} problems</span>`;
+}
+function drawCorr() {
+  const box = $("c-corr"), svg = $("s-corr"), W = box.clientWidth; if (!W) return;
+  const keys = Object.keys(M), n = keys.length;
+  const cols = Object.fromEntries(keys.map(k => [k, VIEW.map(p => num(p[k]))]));
+  const C = [];
+  for (let i = 1; i < n; i++) for (let j = 0; j < i; j++) {
+    const a = cols[keys[i]], b = cols[keys[j]], xs = [], ys = [];
+    for (let t = 0; t < a.length; t++) if (a[t] != null && b[t] != null) { xs.push(a[t]); ys.push(b[t]); }
+    C.push({i, j, n: xs.length, r: xs.length >= CORR_MIN ? spearman(xs, ys) : null});
+  }
+  const lw = 128, gap = 6, top = 4, lab = 100;
+  const cs = Math.max(18, Math.min(40, Math.floor((W - lw - 2 * gap - 8) / (n - 1))));
+  const off = k => mgroup(k) * gap;
+  const X = j => lw + j * cs + off(keys[j]), Y = i => top + (i - 1) * cs + off(keys[i]);
+  const gridH = Y(n - 1) + cs, Wc = Math.max(W, X(n - 2) + cs + 8), H = gridH + lab;
+  const sel = [$("mx").value, $("my").value];
+  let s = "";
+  for (let i = 1; i < n; i++) s += `<text x="${lw - 8}" y="${Y(i) + cs / 2 + 4}" text-anchor="end">${esc(MS[keys[i]])}</text>`;
+  for (let j = 0; j < n - 1; j++) { const cx = X(j) + cs / 2, y = gridH + 10; s += `<text x="${cx}" y="${y}" text-anchor="end" transform="rotate(-45 ${cx} ${y})">${esc(MS[keys[j]])}</text>`; }
+  C.forEach((c, q) => {
+    const x = X(c.j) + 1, y = Y(c.i) + 1, w = cs - 2, on = (sel[0] === keys[c.j] && sel[1] === keys[c.i]) || (sel[0] === keys[c.i] && sel[1] === keys[c.j]);
+    const st = c.r == null ? "fill:none;stroke:var(--axis);stroke-width:1" : `fill:${corrFill(c.r)}`;
+    s += `<rect class="c" data-q="${q}" x="${x}" y="${y}" width="${w}" height="${w}" rx="3" style="${st}"/>`;
+    if (on) s += `<rect x="${x - 1}" y="${y - 1}" width="${w + 2}" height="${w + 2}" rx="4" style="fill:none;stroke:var(--accent);stroke-width:2.5;pointer-events:none"/>`;
+  });
+  svg.setAttribute("viewBox", `0 0 ${Wc} ${H}`); svg.setAttribute("width", Wc); svg.setAttribute("height", H); svg.innerHTML = s;
+  const cell = e => { const q = e.target.dataset && e.target.dataset.q; return q == null ? null : C[+q]; };
+  svg.onpointermove = e => {
+    const c = cell(e); if (!c) { untip(); return; }
+    const a = keys[c.j], b = keys[c.i];
+    tip(`<b>${esc(M[b])}</b><div class="small">against ${esc(M[a])}</div>` +
+      `<div class="row" style="margin-top:4px"><span>Spearman ρ</span><b>${c.r == null ? "–" : signed(c.r)}</b></div>` +
+      `<div class="row"><span>Problems with both values</span><b>${full(c.n)}</b></div>` +
+      `<div class="small" style="margin-top:4px">${c.n < CORR_MIN ? `Fewer than ${CORR_MIN}: too few to estimate.` : c.r == null ? "One of the measures is constant here." : "Select to plot this pair."}</div>`, e.clientX, e.clientY);
+  };
+  svg.onpointerleave = untip;
+  svg.onclick = e => {
+    const c = cell(e); if (!c || c.r == null) return;
+    const a = keys[c.j], b = keys[c.i];
+    $("mx").value = a; $("my").value = b;
+    $("mlx").checked = a !== "year_posed"; $("mly").checked = b !== "year_posed";
+    untip(); safe(drawMap); safe(drawCorr);
+    $("c-map").scrollIntoView({block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  };
+  twin(box, "Spearman rank correlation between measures (lower triangle; – means fewer than " + CORR_MIN + " problems)", ["Measure", ...keys.slice(0, -1).map(k => MS[k])],
+    keys.slice(1).map((k, i0) => [MS[k], ...keys.slice(0, -1).map((_, j) => { if (j > i0) return ""; const c = C.find(d => d.i === i0 + 1 && d.j === j); return c.r == null ? "–" : signed(c.r); })]));
 }
 function drawMap() {
   const xk = $("mx").value, yk = $("my").value, xlog = $("mlx").checked, ylog = $("mly").checked;
