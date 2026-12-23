@@ -41,6 +41,7 @@ The two can be far apart: the Riemann hypothesis fits in a 744-state Turing mach
 
 ## More
 
+- [Web page](https://milanxpetrovic.github.io/milestones-atlas/): the interactive atlas (`site/index.html`), published with GitHub Pages
 - [`data/dataset.csv`](data/dataset.csv): all problems, all columns, with sources
 - [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md): what each column means
 - [`METHODOLOGY.md`](METHODOLOGY.md): inclusion criteria, measurement caveats, provenance rules
